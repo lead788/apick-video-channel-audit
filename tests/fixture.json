@@ -1,0 +1,60 @@
+{
+  "sampleKind": "lines",
+  "sampleFile": "sample.txt",
+  "sampleValues": [
+    "@examplechannel"
+  ],
+  "sampleOptions": {},
+  "mock": {
+    "/rest/youtube_channel": {
+      "videos": [
+        {
+          "title": "1화",
+          "views": 5000,
+          "duration": "10:05",
+          "published": "2026-10-01",
+          "url": "https://www.youtube.com/watch?v=1"
+        },
+        {
+          "title": "2화",
+          "views": 7000,
+          "duration": "8:20",
+          "published": "2026-10-08",
+          "url": "https://www.youtube.com/watch?v=2"
+        }
+      ],
+      "cost": 20
+    }
+  },
+  "expect": {
+    "제목": "1화",
+    "조회수": 5000
+  },
+  "expectedRows": [
+    {
+      "입력값": "@examplechannel",
+      "제목": "1화",
+      "조회수": 5000,
+      "길이": "10:05",
+      "게시": "2026-10-01",
+      "주소": "https://www.youtube.com/watch?v=1",
+      "처리상태": "완료"
+    },
+    {
+      "입력값": "@examplechannel",
+      "제목": "2화",
+      "조회수": 7000,
+      "길이": "8:20",
+      "게시": "2026-10-08",
+      "주소": "https://www.youtube.com/watch?v=2",
+      "처리상태": "완료"
+    }
+  ],
+  "expectedEndpoints": [
+    "/rest/youtube_channel"
+  ],
+  "expectedFirstParams": {
+    "channel": "@examplechannel",
+    "count": "30"
+  }
+}

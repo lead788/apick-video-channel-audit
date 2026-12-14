@@ -1,0 +1,83 @@
+{
+  "id": "apick-video-channel-audit",
+  "bin": "video-channel-audit",
+  "title": "유튜브 채널 영상 목록 점검",
+  "description": "채널의 최근 영상 목록을 내려받아 조회수 순위와 평균 조회수를 확인합니다.",
+  "usage": "<파일.txt|값...>",
+  "input": {
+    "type": "lines",
+    "normalize": "trim"
+  },
+  "options": [
+    {
+      "name": "count",
+      "help": "영상 수",
+      "default": "30"
+    }
+  ],
+  "steps": [
+    {
+      "id": "main",
+      "endpoint": "/rest/youtube_channel",
+      "params": {
+        "channel": "{input}",
+        "count": "{opt.count}"
+      }
+    }
+  ],
+  "columns": [
+    {
+      "name": "제목",
+      "path": [
+        "title"
+      ],
+      "fmt": "cut:60"
+    },
+    {
+      "name": "조회수",
+      "path": [
+        "views",
+        "view_count"
+      ],
+      "fmt": "num"
+    },
+    {
+      "name": "길이",
+      "path": [
+        "duration"
+      ]
+    },
+    {
+      "name": "게시",
+      "path": [
+        "published",
+        "upload_date"
+      ]
+    },
+    {
+      "name": "주소",
+      "path": [
+        "url"
+      ]
+    }
+  ],
+  "rows": {
+    "path": [
+      "videos",
+      "items",
+      "results"
+    ]
+  },
+  "summary": [
+    {
+      "type": "avg",
+      "col": "조회수",
+      "title": "평균 조회수"
+    },
+    {
+      "type": "max",
+      "col": "조회수",
+      "title": "최고 조회수"
+    }
+  ]
+}
